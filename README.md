@@ -1,0 +1,56 @@
+# Niri Display Modes
+
+A Noctalia v5 plugin and controller for a laptop running Niri. Choose **PC screen only**, **Duplicate**, **Extend**, or **Second screen only**. The last successful choice and display identity are saved and restored after login or reconnect.
+
+## Use
+
+- **Super+P**: open the quick menu. With multiple external displays, pick one first.
+- **Super+Alt+P**: open the Noctalia panel. Select a display and then a mode.
+- **Super+Ctrl+P**: turn the laptop display back on. This also works if the controller has stopped; it does not erase the saved preference.
+
+To add the panel to Control Center, open **Noctalia Settings → Control Center → Shortcuts** and add **Display Modes**. No existing shortcuts are replaced automatically.
+
+When the saved external display is unplugged, the controller enables the laptop screen. It reapplies the saved mode when the same display returns. A monitor with a serial number can be recognized on a different port; otherwise the connector, make and model must match. Ambiguous serials are not selected automatically.
+
+The controller retains the last observed positions of the laptop and selected external display. Use Niri or a display configuration tool to adjust their positions while both are active; selecting a mode then captures those positions. Preferences are in `~/.config/niri-display-modes/config.json`, separate from the Niri configuration. Niri output IPC changes are temporary; a Niri output-configuration reload may override them until the mode is selected again or the display reconnects.
+
+## Duplicate limitations
+
+Niri does not provide native cloning. Duplicate captures the laptop output with `wl-mirror` and puts its window fullscreen on the external output. It can add latency or black bars, and shell overlays may appear above it. The second screen remains a separate Niri output; this is not an interactive hardware clone. Sensitive windows blocked from screencasts may not appear in the capture. A notification and the active control-center tile indicate that screen sharing is active.
+
+The controller only changes the laptop display and the chosen external display; other external displays are left alone. The monitor identity and last successful selection are local files; no network access is needed.
+
+## Local installation
+
+This checkout is installed at `~/code/niri-display-modes` and the user service expects that path. Requirements: Niri, Noctalia v5 (plugin API 43), Python 3, and `wl-mirror`.
+
+```sh
+mkdir -p ~/.config/systemd/user ~/.local/share/noctalia/plugins
+ln -s ~/code/niri-display-modes/niri-display-modes.service ~/.config/systemd/user/
+ln -s ~/code/niri-display-modes/niri-display-modes ~/.local/share/noctalia/plugins/
+systemctl --user daemon-reload
+systemctl --user enable --now niri-display-modes.service
+noctalia msg plugins enable jericho/niri-display-modes
+```
+
+The current machine has the three shortcuts in `~/.config/niri/cfg/keybinds.kdl`. For another Niri config, add these inside `binds`, replacing the absolute path:
+
+```kdl
+Mod+P repeat=false { spawn "python3" "/home/USER/code/niri-display-modes/niri-display-modes/menu.py"; }
+Mod+Alt+P repeat=false { spawn "noctalia" "msg" "panel-toggle" "jericho/niri-display-modes:panel"; }
+Mod+Ctrl+P repeat=false { spawn "python3" "/home/USER/code/niri-display-modes/niri-display-modes/controller.py" "recover"; }
+```
+
+## Troubleshooting
+
+```sh
+systemctl --user status niri-display-modes.service
+journalctl --user -u niri-display-modes.service -b
+python3 ~/code/niri-display-modes/niri-display-modes/controller.py status
+noctalia plugins lint ~/code/niri-display-modes/niri-display-modes
+python3 -m unittest discover -s ~/code/niri-display-modes/tests -v
+```
+
+If a screen is missing, use **Super+Ctrl+P** or run `python3 ~/code/niri-display-modes/niri-display-modes/controller.py recover`. If the saved preference is no longer wanted, stop the service before removing `~/.config/niri-display-modes/config.json`, then start it again. To uninstall, disable the plugin and user service, remove their symlinks and the three Niri keybindings; remove the preference file only if desired.
+
+Automated tests simulate Niri and `wl-mirror`; they do not replace a live test with the intended monitor and GPU.
