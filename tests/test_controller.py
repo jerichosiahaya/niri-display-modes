@@ -96,6 +96,14 @@ class ControllerTests(unittest.TestCase):
         self.assertTrue(self.screens["eDP-1"]["logical"])
         self.assertEqual(self.controller.config["mode"], "external")
 
+    def test_emergency_recovery_works_without_daemon(self):
+        self.screens["eDP-1"]["logical"] = None
+        def fake_run(*args, **kwargs):
+            self.assertEqual(args[-2:], ("eDP-1", "on"))
+            self.screens["eDP-1"]["logical"] = {"x": 0, "y": 0}
+        with patch.object(c, "run", side_effect=fake_run):
+            self.assertTrue(c.emergency_recover()["ok"])
+
     def test_external_change_invalidates_reported_mode(self):
         self.controller.select("external", "HDMI-A-2")
         self.screens["eDP-1"]["logical"] = {"x": 0, "y": 0}

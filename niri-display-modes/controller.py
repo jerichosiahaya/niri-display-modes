@@ -330,7 +330,20 @@ def request(payload):
                 chunks.append(chunk)
             return json.loads(b"".join(chunks))
     except (OSError, ValueError) as exc:
-        return {"ok": False, "error": f"Display controller unavailable: {exc}"}
+        return {"ok": False, "unavailable": True, "error": f"Display controller unavailable: {exc}"}
+
+
+def emergency_recover():
+    try:
+        name = internal_output(outputs())
+        run("niri", "msg", "output", name, "on")
+        for _ in range(20):
+            if outputs().get(name, {}).get("logical"):
+                return {"ok": True}
+            time.sleep(0.1)
+        raise DisplayError(f"{name} did not turn on")
+    except DisplayError as exc:
+        return {"ok": False, "error": str(exc)}
 
 
 def main():
@@ -344,6 +357,9 @@ def main():
         reply = request({"action": "select", "mode": args[1], "target": args[2]})
     elif args == ["recover"]:
         reply = request({"action": "recover"})
+        if reply.get("unavailable"):
+            reply = emergency_recover()
+        notify("Laptop display restored" if reply.get("ok") else reply.get("error", "Recovery failed"), not reply.get("ok"))
     else:
         print("Usage: controller.py serve | status | select MODE OUTPUT | recover", file=sys.stderr)
         return 2
