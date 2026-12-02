@@ -158,6 +158,15 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(self.command("status")["mode"], "external")
         self.assertEqual(json.loads(self.config().read_text())["mode"], "external")
 
+    def test_mirror_is_terminated_if_controller_is_killed(self):
+        self.command("select", "duplicate", "HDMI-A-2")
+        # Give the fake mirror time to install its SIGTERM handler.
+        time.sleep(0.2)
+        self.proc.kill()
+        self.proc.communicate(timeout=10)
+        self.proc = None
+        self.wait(lambda: not (self.root / "mirror.pid").exists())
+
     def test_saved_duplicate_restores_after_restart_and_kills_child_on_exit(self):
         self.command("select", "duplicate", "HDMI-A-2")
         self.stop()
