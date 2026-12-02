@@ -1,0 +1,10 @@
+[package]
+name = "niri-display-modes"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Display mode controller for Niri and Noctalia"
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"

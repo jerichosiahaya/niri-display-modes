@@ -22,23 +22,28 @@ The controller only changes the laptop display and the chosen external display; 
 
 ## Local installation
 
-This checkout is installed at `~/code/niri-display-modes` and the user service expects that path. Requirements: Niri, Noctalia v5 (plugin API 43), Python 3, and `wl-mirror`.
+Requirements: Niri, Noctalia v5 (plugin API 43), `wl-mirror`, `notify-send`, and a Rust toolchain for building. Python 3 is needed only for the integration tests.
+
+From this checkout, build and install the Rust executable, then enable the service and plugin:
 
 ```sh
+cargo install --locked --path . --root "$HOME/.local"
 mkdir -p ~/.config/systemd/user ~/.local/share/noctalia/plugins
-ln -s ~/code/niri-display-modes/niri-display-modes.service ~/.config/systemd/user/
-ln -s ~/code/niri-display-modes/niri-display-modes ~/.local/share/noctalia/plugins/
+ln -s "$PWD/niri-display-modes.service" ~/.config/systemd/user/
+ln -s "$PWD/niri-display-modes" ~/.local/share/noctalia/plugins/
 systemctl --user daemon-reload
 systemctl --user enable --now niri-display-modes.service
 noctalia msg plugins enable jericho/niri-display-modes
 ```
 
-The current machine has the three shortcuts in `~/.config/niri/cfg/keybinds.kdl`. For another Niri config, add these inside `binds`, replacing the absolute path:
+If the Python version is already installed, stop its service before replacing the symlinks and update the keybindings. These commands do not migrate an existing installation automatically.
+
+Add these shortcuts inside Niri's `binds`, replacing `USER` with your login:
 
 ```kdl
-Mod+P repeat=false { spawn "python3" "/home/USER/code/niri-display-modes/niri-display-modes/menu.py"; }
+Mod+P repeat=false { spawn "/home/USER/.local/bin/niri-display-modes" "menu"; }
 Mod+Alt+P repeat=false { spawn "noctalia" "msg" "panel-toggle" "jericho/niri-display-modes:panel"; }
-Mod+Ctrl+P repeat=false { spawn "python3" "/home/USER/code/niri-display-modes/niri-display-modes/controller.py" "recover"; }
+Mod+Ctrl+P repeat=false { spawn "/home/USER/.local/bin/niri-display-modes" "recover"; }
 ```
 
 ## Troubleshooting
@@ -46,11 +51,13 @@ Mod+Ctrl+P repeat=false { spawn "python3" "/home/USER/code/niri-display-modes/ni
 ```sh
 systemctl --user status niri-display-modes.service
 journalctl --user -u niri-display-modes.service -b
-python3 ~/code/niri-display-modes/niri-display-modes/controller.py status
-noctalia plugins lint ~/code/niri-display-modes/niri-display-modes
-python3 -m unittest discover -s ~/code/niri-display-modes/tests -v
+~/.local/bin/niri-display-modes status
+noctalia plugins lint niri-display-modes
+cargo test --locked
+cargo build --release --locked
+python3 -m unittest discover -s tests -v
 ```
 
-If a screen is missing, use **Super+Ctrl+P** or run `python3 ~/code/niri-display-modes/niri-display-modes/controller.py recover`. If the saved preference is no longer wanted, stop the service before removing `~/.config/niri-display-modes/config.json`, then start it again. To uninstall, disable the plugin and user service, remove their symlinks and the three Niri keybindings; remove the preference file only if desired.
+If a screen is missing, use **Super+Ctrl+P** or run `~/.local/bin/niri-display-modes recover`. If the saved preference is no longer wanted, stop the service before removing `~/.config/niri-display-modes/config.json`, then start it again. To uninstall, disable the plugin and user service, remove their symlinks and the three Niri keybindings; remove the preference file only if desired.
 
 Automated tests simulate Niri and `wl-mirror`; they do not replace a live test with the intended monitor and GPU.

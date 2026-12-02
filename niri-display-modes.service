@@ -4,7 +4,7 @@ BindsTo=niri.service
 After=niri.service
 
 [Service]
-ExecStart=/usr/bin/python3 %h/code/niri-display-modes/niri-display-modes/controller.py serve
+ExecStart=%h/.local/bin/niri-display-modes serve
 Restart=on-failure
 RestartSec=3
 

@@ -1,5 +1,5 @@
 --!nonstrict
-local dir = noctalia.pluginDir()
+local binary = noctalia.expandPath("~/.local/bin/niri-display-modes")
 local busy = false
 local last = { ok = false, error = "Connecting to display controller…", outputs = {} }
 
@@ -9,9 +9,9 @@ local function publish(value)
 end
 
 local function execute(args, action)
-    if busy or not dir then return end
+    if busy or not binary then return end
     busy = true
-    local argv = { "python3", dir .. "/controller.py" }
+    local argv = { binary }
     for _, arg in ipairs(args) do table.insert(argv, arg) end
     local started = noctalia.runAsync(argv, function(result)
         busy = false
