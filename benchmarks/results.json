@@ -1,0 +1,54 @@
+{
+  "machine": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+  "python": "Python 3.14.10",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "niri": "niri 26.04 (8ed0da4)",
+  "baseline_commit": "4be469d:niri-display-modes/controller.py",
+  "rust_binary_bytes": 872224,
+  "python_controller_bytes": 15202,
+  "cli_launch_no_daemon": {
+    "python": {
+      "n": 30,
+      "median_ms": 200.74,
+      "p95_ms": 269.95
+    },
+    "rust": {
+      "n": 30,
+      "median_ms": 3.99,
+      "p95_ms": 5.82
+    }
+  },
+  "live_niri_status": {
+    "python": {
+      "n": 30,
+      "median_ms": 244.07,
+      "p95_ms": 311.56
+    },
+    "rust": {
+      "n": 30,
+      "median_ms": 60.6,
+      "p95_ms": 85.96
+    }
+  },
+  "simulated_extend": {
+    "python": {
+      "n": 12,
+      "median_ms": 1461.28,
+      "p95_ms": 1771.85
+    },
+    "rust": {
+      "n": 12,
+      "median_ms": 1324.7,
+      "p95_ms": 1911.31
+    }
+  },
+  "daemon_rss_kib": {
+    "python": 15532,
+    "rust": 2944
+  },
+  "idle_cpu_pct_including_waited_children": {
+    "python": 2.0,
+    "rust": 1.8
+  },
+  "idle_seconds": 15.0
+}

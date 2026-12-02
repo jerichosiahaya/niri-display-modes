@@ -60,4 +60,4 @@ python3 -m unittest discover -s tests -v
 
 If a screen is missing, use **Super+Ctrl+P** or run `~/.local/bin/niri-display-modes recover`. If the saved preference is no longer wanted, stop the service before removing `~/.config/niri-display-modes/config.json`, then start it again. To uninstall, disable the plugin and user service, remove their symlinks and the three Niri keybindings; remove the preference file only if desired.
 
-Automated tests simulate Niri and `wl-mirror`; they do not replace a live test with the intended monitor and GPU.
+Automated tests simulate Niri and `wl-mirror`; they do not replace a live test with the intended monitor and GPU. See [benchmarks/README.md](benchmarks/README.md) for the Python-versus-Rust comparison and reproduction steps.
