@@ -36,7 +36,10 @@ elif args[:2] == ["msg", "output"]:
     elif action == "off" and not (root / "refuse-off").exists():
         outputs[name]["logical"] = None
     elif action == "position":
-        outputs[name]["logical"] = {"x": int(args[5]), "y": int(args[6])}
+        if args[4] == "auto":
+            outputs[name]["logical"] = {"x": 1920, "y": 0}
+        else:
+            outputs[name]["logical"] = {"x": int(args[5]), "y": int(args[6])}
     tmp = path.with_suffix(".tmp"); tmp.write_text(json.dumps(outputs)); tmp.replace(path)
 else:
     sys.exit(2)
@@ -174,6 +177,27 @@ class IntegrationTests(unittest.TestCase):
         self.start()
         self.wait(lambda: (self.root / "mirror.pid").exists())
         self.assertEqual(self.command("status")["mode"], "duplicate")
+
+    def test_extend_auto_positions_a_previously_disabled_target(self):
+        self.stop()
+        state = json.loads(self.state.read_text())
+        state["HDMI-A-2"]["logical"] = None
+        self.write_state(state)
+        self.config().parent.mkdir(parents=True)
+        self.config().write_text(json.dumps({
+            "mode": "internal",
+            "external": {"connector": "HDMI-A-2", "make": "Example",
+                          "model": "HDMI-A-2", "serial": None},
+            "layout": {"eDP-1": {"x": 0, "y": 1080}},
+        }))
+        self.start()
+
+        self.command("select", "extend", "HDMI-A-2")
+        current = json.loads(self.state.read_text())
+        self.assertEqual(current["HDMI-A-2"]["logical"], {"x": 1920, "y": 0},
+                         (self.root / "actions").read_text())
+        self.assertEqual(json.loads(self.config().read_text())["layout"]["HDMI-A-2"],
+                         {"x": 1920, "y": 0})
 
     def test_external_mode_enables_target_before_disabling_laptop(self):
         self.command("select", "external", "HDMI-A-2")

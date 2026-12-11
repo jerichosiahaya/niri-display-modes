@@ -372,6 +372,7 @@ impl Controller {
         }
         self.stop_mirror();
         self.mode = None;
+        let mut auto_positioned = false;
         if mode == "extend" || mode == "duplicate" {
             for name in [&internal, target] {
                 if let Some(pos) = layout.get(name) {
@@ -379,6 +380,13 @@ impl Controller {
                         Self::output(name, "position", &["set", &x.to_string(), &y.to_string()])?;
                     }
                 }
+            }
+            // An output that was previously disabled has no logical position.
+            // Let Niri place it instead of leaving it stacked at (0, 0), which
+            // makes Extend look like a single display until the user moves it.
+            if mode == "extend" && !layout.contains_key(target) {
+                Self::output(target, "position", &["auto"])?;
+                auto_positioned = true;
             }
         }
         match mode {
@@ -388,6 +396,14 @@ impl Controller {
             _ => (),
         }
         let fresh = outputs()?;
+        if auto_positioned {
+            if let (Some(x), Some(y)) = (
+                fresh[target]["logical"]["x"].as_i64(),
+                fresh[target]["logical"]["y"].as_i64(),
+            ) {
+                layout.insert(target.to_string(), json!({"x": x, "y": y}));
+            }
+        }
         if mode != "external" && !is_active(&fresh, &internal) {
             return Err("The laptop display is not active".into());
         }
