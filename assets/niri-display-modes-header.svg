@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+  <title id="title">Niri Display Modes</title>
+  <desc id="desc">A cyan laptop display routes into four display mode cards: laptop, extend, mirror, and external.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1218"/>
+      <stop offset="0.58" stop-color="#101e28"/>
+      <stop offset="1" stop-color="#132b35"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#55d6ff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#80f5d0" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3540"/>
+      <stop offset="1" stop-color="#142630"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="smallGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#8ddff2" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="620" rx="30" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1598" height="618" rx="29" fill="url(#grid)" stroke="#5bdcff" stroke-opacity=".16" stroke-width="2"/>
+  <circle cx="1390" cy="90" r="220" fill="#55d6ff" opacity=".07" filter="url(#softGlow)"/>
+  <circle cx="150" cy="570" r="190" fill="#80f5d0" opacity=".045" filter="url(#softGlow)"/>
+
+  <!-- Brand mark -->
+  <g transform="translate(105 108)">
+    <rect x="0" y="0" width="136" height="92" rx="12" fill="#11232d" stroke="url(#glow)" stroke-width="4"/>
+    <rect x="13" y="13" width="110" height="62" rx="5" fill="#0b151c" stroke="#55d6ff" stroke-opacity=".45"/>
+    <path d="M-14 108H150L132 119H4Z" fill="#55d6ff" opacity=".9"/>
+    <path d="M37 44H78M37 57H96" stroke="#80f5d0" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <circle cx="103" cy="44" r="7" fill="#ffb454" filter="url(#smallGlow)"/>
+  </g>
+
+  <text x="285" y="152" fill="#e8f1f5" font-family="Inter,Segoe UI, sans-serif" font-size="62" font-weight="750" letter-spacing="-2">Niri Display Modes</text>
+  <text x="290" y="207" fill="#9eb6c0" font-family="Inter,Segoe UI, sans-serif" font-size="25" letter-spacing=".4">One shortcut. Every screen arrangement.</text>
+
+  <!-- Routing line -->
+  <path d="M170 360H1430" stroke="#55d6ff" stroke-opacity=".16" stroke-width="2" stroke-dasharray="8 14"/>
+  <path d="M272 360C430 360 430 312 570 312H700" fill="none" stroke="url(#glow)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M272 360C430 360 430 408 570 408H700" fill="none" stroke="url(#glow)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="272" cy="360" r="10" fill="#80f5d0" filter="url(#smallGlow)"/>
+  <circle cx="700" cy="312" r="7" fill="#55d6ff"/>
+  <circle cx="700" cy="408" r="7" fill="#55d6ff"/>
+
+  <!-- Source display -->
+  <g transform="translate(120 285)">
+    <rect width="170" height="112" rx="16" fill="url(#card)" stroke="#55d6ff" stroke-width="2"/>
+    <rect x="18" y="18" width="134" height="69" rx="7" fill="#0b151c" stroke="#55d6ff" stroke-opacity=".5"/>
+    <path d="M55 101H115" stroke="#80f5d0" stroke-width="5" stroke-linecap="round"/>
+    <text x="85" y="57" text-anchor="middle" fill="#e8f1f5" font-family="Inter,Segoe UI,sans-serif" font-size="19" font-weight="650">LAPTOP</text>
+  </g>
+
+  <!-- Mode cards -->
+  <g transform="translate(720 255)">
+    <g>
+      <rect width="185" height="105" rx="16" fill="url(#card)" stroke="#55d6ff" stroke-opacity=".6"/>
+      <rect x="22" y="20" width="53" height="37" rx="5" fill="none" stroke="#80f5d0" stroke-width="3"/>
+      <text x="96" y="45" fill="#e8f1f5" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="650">LAPTOP</text>
+      <text x="22" y="82" fill="#8ea3ad" font-family="Inter,Segoe UI,sans-serif" font-size="14">internal</text>
+    </g>
+    <g transform="translate(205)">
+      <rect width="185" height="105" rx="16" fill="url(#card)" stroke="#80f5d0" stroke-opacity=".75"/>
+      <rect x="20" y="20" width="42" height="31" rx="4" fill="none" stroke="#80f5d0" stroke-width="3"/>
+      <rect x="48" y="34" width="42" height="31" rx="4" fill="#182e38" stroke="#55d6ff" stroke-width="3"/>
+      <text x="104" y="45" fill="#e8f1f5" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="650">EXTEND</text>
+      <text x="20" y="82" fill="#8ea3ad" font-family="Inter,Segoe UI,sans-serif" font-size="14">two workspaces</text>
+    </g>
+    <g transform="translate(0 125)">
+      <rect width="185" height="105" rx="16" fill="url(#card)" stroke="#ffb454" stroke-opacity=".8"/>
+      <rect x="22" y="20" width="53" height="37" rx="5" fill="none" stroke="#ffb454" stroke-width="3"/>
+      <path d="M36 38H62M49 25V51" stroke="#ffb454" stroke-width="3" stroke-linecap="round"/>
+      <text x="96" y="45" fill="#e8f1f5" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="650">MIRROR</text>
+      <text x="22" y="82" fill="#8ea3ad" font-family="Inter,Segoe UI,sans-serif" font-size="14">wl-mirror capture</text>
+    </g>
+    <g transform="translate(205 125)">
+      <rect width="185" height="105" rx="16" fill="url(#card)" stroke="#55d6ff" stroke-opacity=".6"/>
+      <rect x="21" y="20" width="43" height="31" rx="4" fill="none" stroke="#55d6ff" stroke-width="3"/>
+      <path d="M72 36H94" stroke="#80f5d0" stroke-width="3" stroke-linecap="round"/>
+      <rect x="101" y="20" width="43" height="31" rx="4" fill="none" stroke="#55d6ff" stroke-width="3"/>
+      <text x="21" y="82" fill="#8ea3ad" font-family="Inter,Segoe UI,sans-serif" font-size="14">external only</text>
+    </g>
+  </g>
+
+  <text x="1170" y="545" fill="#8ea3ad" font-family="ui-monospace,SFMono-Regular,monospace" font-size="17" letter-spacing="1.4">NIRI · NOCTALIA · WAYLAND</text>
+</svg>

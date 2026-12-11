@@ -1,6 +1,30 @@
-# Niri Display Modes
+<p align="center">
+  <img src="assets/niri-display-modes-header.svg" alt="Niri Display Modes — one shortcut, every screen arrangement" width="100%">
+</p>
 
-A Noctalia v5 plugin and controller for a laptop running Niri. Choose **PC screen only**, **Duplicate**, **Extend**, or **Second screen only**. The last successful choice and display identity are saved and restored after login or reconnect.
+<h1 align="center">Niri Display Modes</h1>
+
+<p align="center">
+  <strong>One shortcut. Every screen arrangement.</strong><br>
+  Persistent display routing for Niri and Noctalia.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jerichosiahaya/niri-display-modes/blob/master/LICENSE"><img src="https://img.shields.io/github/license/jerichosiahaya/niri-display-modes?style=flat-square" alt="MIT license"></a>
+</p>
+
+A Noctalia v5 plugin and Rust controller for a laptop running Niri. Choose **Laptop**, **Mirror**, **Extend**, or **External**. The last successful choice and display identity are saved and restored after login or reconnect.
+
+> **Mirror is intentionally honest:** it uses `wl-mirror` to capture the laptop output into a fullscreen window. It is not native hardware cloning, and may add latency or black bars.
+
+## The four modes
+
+| Mode | What it does | Accent |
+| --- | --- | --- |
+| **Laptop** | Keep the built-in display on and turn the selected external display off. | Cyan |
+| **Extend** | Keep both displays active and restore their saved positions. | Mint |
+| **Mirror** | Show a fullscreen capture of the laptop on the external display. | Amber |
+| **External** | Turn the laptop display off and use the selected external display. | Cyan |
 
 ## Use
 
