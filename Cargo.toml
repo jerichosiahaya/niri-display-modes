@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Display mode controller for Niri and Noctalia"
+repository = "https://github.com/jerichosiahaya/niri-display-modes"
+readme = "README.md"
+keywords = ["niri", "wayland", "display", "noctalia"]
+categories = ["command-line-utilities"]
 
 [dependencies]
 libc = "0.2"

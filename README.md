@@ -70,6 +70,12 @@ Mod+Alt+P repeat=false { spawn "noctalia" "msg" "panel-toggle" "jericho/niri-dis
 Mod+Ctrl+P repeat=false { spawn "/home/USER/.local/bin/niri-display-modes" "recover"; }
 ```
 
+## Releases
+
+Stable releases are published on the [GitHub Releases page](https://github.com/jerichosiahaya/niri-display-modes/releases). Each release includes the Rust binary, systemd unit, Noctalia plugin, source archive, and a SHA-256 checksum.
+
+The project is licensed under the [MIT License](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
 ## Troubleshooting
 
 ```sh

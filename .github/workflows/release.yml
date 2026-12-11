@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test --locked
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Assemble release archive
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          root="niri-display-modes-${version}"
+          mkdir -p "dist/${root}"
+          install -Dm755 target/release/niri-display-modes \
+            "dist/${root}/niri-display-modes"
+          install -Dm644 niri-display-modes.service \
+            "dist/${root}/niri-display-modes.service"
+          cp -r niri-display-modes README.md LICENSE CHANGELOG.md \
+            "dist/${root}/"
+          tar -C dist -czf "dist/${root}.tar.gz" "${root}"
+          sha256sum "dist/${root}.tar.gz" > "dist/${root}.tar.gz.sha256"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Niri Display Modes $GITHUB_REF_NAME" \
+            --generate-notes \
+            dist/*

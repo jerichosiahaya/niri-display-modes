@@ -1,0 +1,42 @@
+# Maintainer: Jericho Siahaya <jerichosiahaya@users.noreply.github.com>
+pkgname=niri-display-modes
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Persistent display modes for Niri and Noctalia'
+arch=('x86_64')
+url='https://github.com/jerichosiahaya/niri-display-modes'
+license=('MIT')
+depends=('niri' 'wl-mirror' 'libnotify')
+optdepends=('noctalia-shell: host the Noctalia v5 plugin')
+makedepends=('cargo')
+checkdepends=('python')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/jerichosiahaya/niri-display-modes/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('REPLACE_WITH_UPDPKGSUMS')
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --release --locked
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  cargo test --locked
+  python3 -m unittest discover -s tests -v
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+
+  install -Dm755 target/release/niri-display-modes \
+    "$pkgdir/usr/bin/niri-display-modes"
+  install -Dm644 niri-display-modes.service \
+    "$pkgdir/usr/lib/systemd/user/niri-display-modes.service"
+  install -Dm644 LICENSE \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md \
+    "$pkgdir/usr/share/doc/$pkgname/README.md"
+
+  install -d "$pkgdir/usr/share/noctalia/plugins/niri-display-modes"
+  cp -r niri-display-modes/* \
+    "$pkgdir/usr/share/noctalia/plugins/niri-display-modes/"
+}
