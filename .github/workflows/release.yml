@@ -33,8 +33,9 @@ jobs:
             "dist/${root}/niri-display-modes"
           install -Dm644 niri-display-modes.service \
             "dist/${root}/niri-display-modes.service"
-          cp -r niri-display-modes README.md LICENSE CHANGELOG.md \
-            "dist/${root}/"
+          mkdir -p "dist/${root}/plugin"
+          cp -r niri-display-modes/. "dist/${root}/plugin/"
+          cp README.md LICENSE CHANGELOG.md "dist/${root}/"
           tar -C dist -czf "dist/${root}.tar.gz" "${root}"
           sha256sum "dist/${root}.tar.gz" > "dist/${root}.tar.gz.sha256"
 
