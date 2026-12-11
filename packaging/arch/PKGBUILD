@@ -11,7 +11,7 @@ optdepends=('noctalia-shell: host the Noctalia v5 plugin')
 makedepends=('cargo')
 checkdepends=('python')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jerichosiahaya/niri-display-modes/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('REPLACE_WITH_UPDPKGSUMS')
+sha256sums=('bff46bde0bbb743f004498a0ac6e5af127a336b2bed9a3025f8838ee57dc994a')
 
 build() {
   cd "$pkgname-$pkgver"
