@@ -47,4 +47,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "Niri Display Modes $GITHUB_REF_NAME" \
             --generate-notes \
-            dist/*
+            dist/*.tar.gz dist/*.sha256
